@@ -94,7 +94,7 @@ Group related conversations, instructions, and reference documents into dedicate
 
 Download the latest packaged build as a ZIP file:
 
-- **Download:** [ZenoThistle v1.0 ZIP (replace with your release link)](#download-and-install)
+- **Download:** https://github.com/Akinfiresoye-Victor/ZenoThistle/releases/download/v0.1.0/ZenoThistle-windows-x86_64.zip (#download-and-install)
 
 Extract the ZIP archive to a folder on your computer and launch the ZenoThistle executable inside.
 
