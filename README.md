@@ -12,7 +12,7 @@ ZenoThistle is built around three coordinated layers that handle planning, safet
 
 - **Thistle (Orchestrator):** Coordinates conversations and breaks down requests, delegating simple to complex tasks to separate **Buds** (sub-agents) working in dedicated task workspaces.
 - **Orchid (Protection layer):** Enforces safeguards, file-path validation, command checks, and permission rules so the AI does not accidentally break or overwrite parts of your codebase.
-- **Gladiolus (Testing layer):** Tests Python scripts, tools, and generated outputs before relying on them, ensuring everything works as expected.
+- **Gladiolus (Testing layer):** Tests Python scripts, tools, and generated outputs before relying on them, to catch problems early.
 
 ```text
 +-------------------------------------------------------------------+
@@ -94,7 +94,7 @@ Group related conversations, instructions, and reference documents into dedicate
 
 Download the latest packaged build as a ZIP file:
 
-- **Download:** https://github.com/Akinfiresoye-Victor/ZenoThistle/releases/download/v0.1.0/ZenoThistle-windows-x86_64.zip (#download-and-install)
+- **Download:** https://github.com/Akinfiresoye-Victor/ZenoThistle/releases/download/v0.1.0/ZenoThistle-windows-x86_64.zip
 
 Extract the ZIP archive to a folder on your computer and launch the ZenoThistle executable inside.
 
@@ -231,6 +231,25 @@ zeno/                      Python application, API bridge, tools, projects, and 
 
 ---
 
-## Version 1 and contributing
 
-ZenoThistle is currently at **Version 1**. You may run into occasional bugs or rough edges while features continue to mature. Bug reports, suggestions, and open-source contributions are welcome. Feel free to open an issue or submit a pull request if you want to help improve the app.
+## License
+
+Licensed under the Apache License 2.0. See [LICENSE](LICENSE).
+
+
+---
+
+## Known problems
+
+- **Local models (Ollama) have had limited testing.** The connection works, but the development machine is not powerful enough to test many models, larger models, or long agent tasks. Speed and quality depend on your hardware and the model you choose. If you try it, please open an issue with your model, RAM, graphics card, and what happened.
+- **Large custom tools may time out during testing.** Very large tools can hit a testing timeout when you add them.
+
+## Safety
+
+ZenoThistle can create and edit files and run commands on your computer. Orchid adds permission and command checks, but no safety layer catches everything. Read approval requests carefully and back up important files.
+
+
+---
+## Version 0.1.0 and contributing
+
+ZenoThistle is currently at version 0.1.0, an early release.. You may run into occasional bugs or rough edges while features continue to mature. Bug reports, suggestions, and open-source contributions are welcome. Feel free to open an issue or submit a pull request if you want to help improve the app.
