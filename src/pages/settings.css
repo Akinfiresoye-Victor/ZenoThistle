@@ -1,0 +1,772 @@
+/* =====================================================================
+   SETTINGS PAGE
+   Every colour comes from the theme tokens in index.css (--bg, --text,
+   --surface-*, --line*, acid / solar / flare / ember), so Dark, Snow,
+   Grey, Abyss, Forest and Violet all work with no per-theme code except
+   the small "light" block below.
+   ===================================================================== */
+
+.set {
+  /* Status + control tokens. Defaults suit the five dark themes. */
+  --set-good: var(--color-acid-400);
+  --set-warn: var(--color-solar-400);
+  --set-bad: var(--color-flare-400);
+  --set-accent: var(--color-ember-500);
+  --set-switch-on: var(--color-acid-500);
+  --set-knob-on: #0a0a0a;
+  --set-chip-bg: var(--surface-3);
+  --set-chip-shadow: 0 0 0 1px var(--line-strong);
+  --set-card-shadow: inset 0 1px 0 color-mix(in srgb, var(--text) 5%, transparent);
+  --set-radius: 14px;
+
+  flex: 1;
+  overflow-y: auto;
+  padding: 0 36px 72px;
+  color: var(--text);
+  font: 400 14px/21px var(--font-sans);
+}
+
+/* Snow (light) needs deeper accent shades, pale ones vanish on white. */
+:root[data-theme='light'] .set {
+  --set-good: var(--color-acid-700);
+  --set-warn: var(--color-solar-700);
+  --set-bad: var(--color-flare-700);
+  --set-accent: var(--color-ember-600);
+  --set-switch-on: var(--color-acid-600);
+  --set-knob-on: #ffffff;
+  --set-chip-bg: #ffffff;
+  --set-chip-shadow: 0 0 0 1px var(--line), 0 1px 3px rgba(0, 0, 0, 0.14);
+  --set-card-shadow: 0 1px 2px rgba(0, 0, 0, 0.04);
+}
+
+.set-inner {
+  max-width: 1180px;
+  margin: 0 auto;
+}
+
+/* ------------------------------------------------------------ header */
+.set-header {
+  position: sticky;
+  top: 0;
+  z-index: 5;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 16px;
+  padding: 26px 0 18px;
+  background: var(--bg);
+  background: color-mix(in srgb, var(--bg) 82%, transparent);
+  -webkit-backdrop-filter: blur(14px) saturate(1.2);
+  backdrop-filter: blur(14px) saturate(1.2);
+  border-bottom: 1px solid var(--line);
+}
+
+:root[data-lite='true'] .set-header {
+  background: var(--bg);
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+
+.set-title {
+  margin: 0;
+  font: 700 26px/30px var(--font-display);
+  letter-spacing: -0.02em;
+}
+
+.set-subtitle {
+  margin: 4px 0 0;
+  color: var(--text-2);
+  font-size: 13px;
+}
+
+/* -------------------------------------------------------------- grid */
+.set-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 20px;
+  margin-top: 22px;
+  align-items: start;
+}
+
+@media (min-width: 900px) {
+  .set-grid {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  }
+}
+
+.set-col {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  min-width: 0;
+}
+
+/* -------------------------------------------------------------- cards */
+.set-card {
+  background: var(--surface-1);
+  border: 1px solid var(--line);
+  border-radius: var(--set-radius);
+  padding: 22px 24px;
+  box-shadow: var(--set-card-shadow);
+}
+
+.set-card h2 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 22px;
+  letter-spacing: -0.01em;
+}
+
+.set-card-head-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.set-card-head-title {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+
+.set-card-desc {
+  margin-top: 8px;
+}
+
+/* Small rounded square that holds a card's icon */
+.set-icon {
+  display: inline-grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 28px;
+  height: 28px;
+  border-radius: 8px;
+  background: var(--surface-2);
+  border: 1px solid var(--line);
+  color: var(--text);
+}
+
+.set-help {
+  display: block;
+  margin: 0;
+  max-width: 68ch;
+  color: var(--text-2);
+  font-size: 13px;
+  line-height: 19px;
+}
+
+.set code {
+  font-family: var(--font-mono);
+  font-size: 0.92em;
+  padding: 1px 5px;
+  border-radius: 5px;
+  background: var(--surface-2);
+}
+
+.set-label {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--text);
+}
+
+.set-group {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+/* Collapsible card header (Engine tuning) */
+.set-collapse {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  width: 100%;
+  padding: 0;
+  background: transparent;
+  border: 0;
+  color: var(--text);
+  text-align: left;
+  cursor: pointer;
+}
+
+.set-collapse svg:last-child {
+  color: var(--text-3);
+  transition: color 0.15s;
+}
+
+.set-collapse:hover svg:last-child {
+  color: var(--text);
+}
+
+/* -------------------------------------------------------------- lists */
+.set-list {
+  list-style: none;
+  margin: 16px 0 0;
+  padding: 0;
+  border-top: 1px solid var(--line);
+}
+
+.set-row {
+  border-bottom: 1px solid var(--line);
+}
+
+.set-row:last-child {
+  border-bottom: 0;
+}
+
+/* --------------------------------------------------------- providers */
+.set-provider {
+  padding: 16px 0;
+}
+
+.set-provider-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.set-select-wrap {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+}
+
+.set-select {
+  -webkit-appearance: none;
+  appearance: none;
+  margin-left: -6px;
+  padding: 3px 26px 3px 6px;
+  background: transparent;
+  color: var(--text);
+  border: 0;
+  border-radius: 8px;
+  cursor: pointer;
+  font: 700 16px/24px var(--font-display);
+  letter-spacing: -0.01em;
+  transition: background-color 0.15s;
+}
+
+.set-select:hover {
+  background: var(--surface-2);
+}
+
+.set-select option {
+  background: Canvas;
+  color: CanvasText;
+  font: 400 14px var(--font-sans);
+}
+
+.set-select-icon {
+  position: absolute;
+  right: 6px;
+  color: var(--text-3);
+  pointer-events: none;
+}
+
+/* "Key added" / "Needs a key" pill */
+.set-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 2px 10px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  color: var(--text-2);
+  font-size: 11.5px;
+  white-space: nowrap;
+}
+
+.set-badge.is-ok {
+  color: var(--text);
+  border-color: color-mix(in srgb, var(--set-good) 45%, transparent);
+  background: color-mix(in srgb, var(--set-good) 10%, transparent);
+}
+
+.set-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--text-3);
+}
+
+.set-badge.is-ok .set-dot,
+.set-dot.is-set {
+  background: var(--set-good);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--set-good) 22%, transparent);
+}
+
+/* ------------------------------------------------------------ fields */
+.set-field {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 38px;
+  margin-top: 10px;
+  padding: 0 4px 0 12px;
+  background: var(--bg);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  transition: border-color 0.15s, box-shadow 0.15s;
+}
+
+.set-field:hover {
+  border-color: var(--line-strong);
+}
+
+.set-field:focus-within {
+  border-color: var(--text-2);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--text) 10%, transparent);
+}
+
+.set-input {
+  flex: 1;
+  min-width: 0;
+  height: 36px;
+  background: transparent;
+  border: 0;
+  color: var(--text);
+  outline: none;
+  font: 400 13px var(--font-mono);
+}
+
+.set-input::placeholder {
+  color: var(--text-3);
+  font-family: var(--font-sans);
+}
+
+/* ----------------------------------------------------------- buttons */
+.set-btn {
+  height: 34px;
+  padding: 0 14px;
+  border: 0;
+  border-radius: 9px;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: opacity 0.15s, background-color 0.15s, color 0.15s, transform 0.1s;
+}
+
+.set-btn:active:not(:disabled) {
+  transform: translateY(1px);
+}
+
+.set-btn-primary {
+  background: var(--text);
+  color: var(--bg);
+}
+
+.set-btn-primary:hover:not(:disabled) {
+  opacity: 0.88;
+}
+
+.set-btn-primary:disabled {
+  background: var(--surface-2);
+  color: var(--text-3);
+  cursor: default;
+}
+
+.set-btn-ghost {
+  background: transparent;
+  color: var(--text-2);
+  font-weight: 500;
+  padding: 0 10px;
+}
+
+.set-btn-ghost:hover:not(:disabled) {
+  background: var(--surface-2);
+  color: var(--text);
+}
+
+.set-btn-ghost:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+
+/* Square icon-only button (show / hide key) */
+.set-icon-btn {
+  display: inline-grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 30px;
+  height: 30px;
+  background: transparent;
+  border: 0;
+  border-radius: 8px;
+  color: var(--text-2);
+  cursor: pointer;
+  transition: background-color 0.15s, color 0.15s;
+}
+
+.set-icon-btn:hover {
+  background: var(--surface-2);
+  color: var(--text);
+}
+
+/* ---------------------------------------------------- permission rows */
+.set-perm {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  width: calc(100% + 20px);
+  margin: 0 -10px;
+  padding: 14px 10px;
+  background: transparent;
+  border: 0;
+  border-radius: 10px;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  transition: background-color 0.15s;
+}
+
+.set-perm:hover:not(:disabled) {
+  background: var(--surface-1);
+}
+
+.set-perm:disabled {
+  cursor: default;
+}
+
+.set-perm-title {
+  display: block;
+  margin-bottom: 2px;
+  font-weight: 500;
+}
+
+.set-perm-state {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  gap: 10px;
+  color: var(--text-3);
+  font-size: 12px;
+}
+
+/* Toggle switch */
+.set-switch {
+  box-sizing: border-box;
+  width: 38px;
+  height: 22px;
+  padding: 2px;
+  background: var(--surface-3);
+  border: 1px solid var(--line-strong);
+  border-radius: 999px;
+  transition: background-color 0.18s, border-color 0.18s;
+}
+
+.set-switch span {
+  display: block;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: var(--text-2);
+  transition: transform 0.18s var(--ease), background-color 0.18s;
+}
+
+.set-switch.is-on {
+  background: var(--set-switch-on);
+  border-color: transparent;
+}
+
+.set-switch.is-on span {
+  background: var(--set-knob-on);
+  transform: translateX(16px);
+}
+
+.set-perm:disabled .set-switch {
+  opacity: 0.5;
+}
+
+/* -------------------------------------------------- segmented controls */
+.set-segmented {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 2px;
+  padding: 3px;
+  background: var(--surface-2);
+  border: 1px solid var(--line);
+  border-radius: 11px;
+}
+
+.set-segmented button {
+  padding: 6px 14px;
+  background: transparent;
+  border: 0;
+  border-radius: 8px;
+  color: var(--text-2);
+  font: inherit;
+  font-size: 12.5px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color 0.15s, color 0.15s, box-shadow 0.15s;
+}
+
+.set-segmented button:hover:not(:disabled) {
+  color: var(--text);
+}
+
+.set-segmented button[aria-pressed='true'],
+.set-segmented button[aria-selected='true'] {
+  background: var(--set-chip-bg);
+  color: var(--text);
+  box-shadow: var(--set-chip-shadow);
+}
+
+.set-segmented button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.set-custom-colors {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 10px;
+  margin-top: 10px;
+}
+
+.set-custom-color {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  min-width: 0;
+  padding: 8px 10px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  color: var(--text-2);
+  font-size: 12px;
+}
+
+.set-custom-color-control {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.set-custom-color input[type='color'] {
+  width: 30px;
+  height: 28px;
+  padding: 2px;
+  border: 1px solid var(--line-strong);
+  border-radius: 7px;
+  background: var(--surface-2);
+  cursor: pointer;
+}
+
+/* Full-width, evenly split (Intensity, Ambient detail, Performance) */
+.set-perf-segmented {
+  display: flex;
+  flex-wrap: nowrap;
+  width: 100%;
+}
+
+.set-perf-segmented button {
+  display: inline-flex;
+  flex: 1;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  min-width: 0;
+  padding-right: 8px;
+  padding-left: 8px;
+  white-space: nowrap;
+}
+
+/* Two equal halves (connection mode) */
+.set-segmented-full {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  width: 100%;
+  box-sizing: border-box;
+  margin-top: 14px;
+}
+
+/* ------------------------------------------------------- theme picker */
+.set-themes {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(96px, 1fr));
+  gap: 10px;
+  margin-top: 16px;
+}
+
+.set-theme {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 8px 8px 10px;
+  background: transparent;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  color: var(--text-2);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  transition: border-color 0.15s, color 0.15s, box-shadow 0.15s;
+}
+
+.set-theme:hover {
+  border-color: var(--line-strong);
+  color: var(--text);
+}
+
+.set-theme[aria-pressed='true'] {
+  border-color: var(--set-accent);
+  box-shadow: 0 0 0 1px var(--set-accent);
+  color: var(--text);
+}
+
+.set-theme[aria-pressed='true']::after {
+  content: '';
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--set-accent);
+  box-shadow: 0 0 0 2px var(--sw-bg);
+}
+
+/* Little preview of the theme: its background, text colour and accent */
+.set-theme-swatch {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  gap: 4px;
+  height: 46px;
+  padding: 8px;
+  background: var(--sw-bg);
+  border: 1px solid rgba(128, 128, 128, 0.28);
+  border-radius: 8px;
+}
+
+.set-theme-swatch i {
+  display: block;
+  height: 4px;
+  border-radius: 2px;
+  background: var(--sw-fg);
+  opacity: 0.85;
+}
+
+.set-theme-swatch i + i {
+  width: 62%;
+  opacity: 0.4;
+}
+
+.set-theme-swatch b {
+  display: block;
+  width: 32%;
+  height: 4px;
+  border-radius: 2px;
+  background: var(--sw-accent);
+}
+
+.set-theme-name {
+  padding: 0 2px;
+  font-size: 12.5px;
+  font-weight: 500;
+}
+
+/* ------------------------------------------------------- safety note */
+.set-safety-note {
+  margin-top: 18px;
+  padding: 14px 16px;
+  border: 1px dashed var(--line-strong);
+  border-radius: 12px;
+}
+
+.set-safety-note h3 {
+  margin: 0 0 4px;
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 18px;
+  color: var(--text);
+}
+
+/* -------------------------------------------------------------- toast */
+.set-toast {
+  position: fixed;
+  left: 50%;
+  bottom: 20px;
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  max-width: min(480px, calc(100vw - 32px));
+  padding: 8px 8px 8px 16px;
+  background: var(--bg);
+  border: 1px solid var(--line-strong);
+  border-radius: 14px;
+  box-shadow: 0 18px 40px -16px rgba(0, 0, 0, 0.5);
+  transform: translateX(-50%);
+  animation: set-toast-in 0.24s var(--ease) both;
+}
+
+.set-toast.is-error {
+  border-color: var(--set-bad);
+}
+
+@keyframes set-toast-in {
+  from {
+    opacity: 0;
+    transform: translate(-50%, 8px);
+  }
+  to {
+    opacity: 1;
+    transform: translate(-50%, 0);
+  }
+}
+
+/* ------------------------------------------------------------- focus */
+.set :focus-visible {
+  outline: 2px solid color-mix(in srgb, var(--text) 55%, transparent);
+  outline-offset: 2px;
+}
+
+.set-segmented button:focus-visible {
+  outline-offset: -2px;
+}
+
+.set-input:focus-visible {
+  outline: none; /* the surrounding .set-field shows the focus ring */
+}
+
+/* ------------------------------------------------------------ motion */
+@media (prefers-reduced-motion: reduce) {
+  .set-switch span,
+  .set-toast {
+    transition: none;
+    animation: none;
+  }
+}
+
+:root[data-lite='true'] .set-switch span {
+  transition: none;
+}
+
+/* ------------------------------------------------------- small screens */
+@media (max-width: 640px) {
+  .set {
+    padding: 0 16px 72px;
+  }
+
+  .set-header {
+    padding-top: 16px;
+  }
+
+  .set-card {
+    padding: 18px 16px;
+  }
+}

@@ -1,0 +1,24 @@
+.env
+permissions.json
+actions.log
+screenshots/
+__pycache__/
+*.py[cod]
+
+# Workspace-local application data
+/.env
+/permissions.json
+/actions.log
+/safety.db*
+/chats.json
+/chats.json.bak
+/assistant_chats.json
+/agent_runs.json
+/memory.md
+/memory_lobes/
+/screenshots/
+/study_tools.json
+/config/agent_safety.json
+/projects/projects.db*
+/projects/[0-9a-fA-F]*/
+.venv/
