@@ -1,5 +1,8 @@
 # ZenoThistle
 
+[![Licence](https://img.shields.io/badge/licence-Apache%202.0-blue.svg)](LICENSE) [![Platform](https://img.shields.io/badge/platform-Windows-lightgrey.svg)](#download-and-install) [![Python](https://img.shields.io/badge/python-3.10%2B-blue.svg)](#requirements-from-source) [![Release](https://img.shields.io/github/v/release/Akinfiresoye-Victor/ZenoThistle)](https://github.com/Akinfiresoye-Victor/ZenoThistle/releases)
+
+
 ZenoThistle is a desktop AI assistant powered by a Python runtime and a React, TypeScript, and Vite interface. The desktop window runs through `pywebview`, connecting a modern workspace directly to native Python tools on your computer.
 
 The app supports both cloud AI providers and local models through Ollama. While the desktop app itself runs locally on your machine, requests sent to cloud providers are processed by the provider you configure. See [Privacy and data locations](#privacy-and-data-locations) for details.
@@ -243,6 +246,7 @@ Licensed under the Apache License 2.0. See [LICENSE](LICENSE).
 
 - **Local models (Ollama) have had limited testing.** The connection works, but the development machine is not powerful enough to test many models, larger models, or long agent tasks. Speed and quality depend on your hardware and the model you choose. If you try it, please open an issue with your model, RAM, graphics card, and what happened.
 - **Large custom tools may time out during testing.** Very large tools can hit a testing timeout when you add them.
+> Tested on Windows 11. macOS and Linux should work from source, but are not yet fully tested. Please report any problems in Issues.
 
 ## Safety
 
